@@ -1,0 +1,42 @@
+# Nombre del estudiante: Jean Javier Lozano Tique
+# Grupo: 213022
+# Programa: Ingeniería de Sistemas
+# Código Fuente: autoría propia
+
+IVA = 0.19
+
+precio = float(input("Ingrese el precio base del producto: $"))
+
+if precio <= 0:
+    print("Error: el precio debe ser mayor que 0.")
+else:
+    print("\nCategorías del producto:")
+    print("1. Básico")
+    print("2. Estándar")
+    print("3. Lujo")
+
+    categoria = int(input("Ingrese el código de categoría: "))
+
+    if categoria == 1:
+        valor_final = precio
+        nombre_categoria = "Básico"
+
+    elif categoria == 2:
+        valor_final = precio + (precio * IVA)
+        nombre_categoria = "Estándar"
+
+    elif categoria == 3:
+        valor_final = precio + (precio * IVA) + (precio * 0.05)
+        nombre_categoria = "Lujo"
+
+    else:
+        print("Error: código de categoría inválido.")
+        valor_final = None
+
+    if valor_final is not None:
+        print("\n--- Resultado ---")
+        print("Categoría:", nombre_categoria)
+        print(f"Precio base: ${precio:,.2f}")
+        print(f"Valor final: ${valor_final:,.2f}")
+
+input("\nPresione Enter para finalizar...")   
